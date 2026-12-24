@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { AppServerCodexRunner } from 'codex-weixin/dist/codex/app-server-runner.js';
 import { RuntimeStateStore } from 'codex-weixin/dist/state/runtime-state.js';
 import { resolveStatePaths,accountStatePaths } from 'codex-weixin/dist/state/paths.js';
-import { defaultConfig,saveConfig } from 'codex-weixin/dist/state/config.js';
+import { defaultConfig,isWorkspaceAllowed,saveConfig } from 'codex-weixin/dist/state/config.js';
 import { install } from '../src/hub.mjs';
 import { createDispatcher,release } from '../src/turns.mjs';
 import { localInfo,ownerKey } from '../src/catalog.mjs';
@@ -39,7 +39,7 @@ test('real CLI: exclusive writer, explicit fork, resume after release', {timeout
   const server = createServer(stub);
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   context.after(()=>server.close());
-  const temp = mkdtempSync(join(tmpdir(),'weixin-hub-test-'));
+  const temp = realpathSync.native(mkdtempSync(join(tmpdir(),'weixin-hub-test-')));
   const home = join(temp,'home');
   const cwd = join(temp,'project');
   mkdirSync(home);
@@ -58,7 +58,7 @@ test('real CLI: exclusive writer, explicit fork, resume after release', {timeout
   ].join('\n'));
   const codexBin = process.env.TEST_CLIENT_CLI || fileURLToPath(new URL('../node_modules/@openai/codex/bin/codex.js',import.meta.url));
   const makeClient = () => new AppServerCodexRunner({codexHome:home,codexBin,requestTimeoutMs:30000});
-  const dispatcher = createDispatcher({makeClient,home,options:()=>({allowed:path=>path===cwd,sandbox:'read-only'})});
+  const dispatcher = createDispatcher({makeClient,home,options:()=>({allowed:path=>isWorkspaceAllowed(path,[cwd]),sandbox:'read-only'})});
   const writer = process.env.TEST_DESKTOP_CLI
     ? new AppServerCodexRunner({codexHome:home,codexBin:process.env.TEST_DESKTOP_CLI,requestTimeoutMs:30000})
     : makeClient();
