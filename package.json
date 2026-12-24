@@ -1,0 +1,24 @@
+{
+  "name": "codex-weixin-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "单用户微信助手：查询、切换和安全续聊本机 Codex 对话",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "setup": "node src/cli.mjs setup",
+    "login": "node node_modules/@openai/codex/bin/codex.js login",
+    "allow": "node src/cli.mjs allow",
+    "start": "node src/cli.mjs start",
+    "doctor": "node src/cli.mjs doctor",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@openai/codex": "0.180.0",
+    "codex-weixin": "0.3.14",
+    "qrcode": "1.5.4"
+  }
+}
