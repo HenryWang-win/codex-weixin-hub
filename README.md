@@ -4,7 +4,7 @@ A method to control codex in wechat
 
 在微信私聊里使用自己电脑上的 Codex。**扫码后直接发第一句话，机器人自动建立主对话。** 后续消息接着聊，重启后仍记得上次的选择。不需要先发 `/new`，也不必记长串会话 ID。
 
-这是独立的社区项目。微信通信使用 [codex-weixin](https://github.com/XavierJiezou/codex-weixin)（MIT，Xuechao Zou），对话由 [OpenAI Codex CLI](https://github.com/openai/codex) 处理。每人单独安装、登录和扫码，不共享账号或私人项目。
+这是独立的社区项目。对话由 [OpenAI Codex CLI](https://github.com/openai/codex) 处理。每人单独安装、登录和扫码，不共享账号或私人项目。
 
 ## Windows 快速开始
 
